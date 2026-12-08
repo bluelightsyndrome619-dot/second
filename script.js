@@ -4,6 +4,11 @@
 (() => {
   "use strict";
 
+  /* 表示の安全策：途中でエラーが起きても本文を必ず表示する */
+  const showAll = () => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+  window.addEventListener("error", showAll);
+  document.documentElement.classList.add("js");
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
