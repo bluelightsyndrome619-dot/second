@@ -8,15 +8,10 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  /* ---------- Header state & sticky CTA ---------- */
+  /* ---------- Header state ---------- */
   const header = $("#header");
-  const sticky = $("#stickyCta");
-  const contact = $("#contact");
   const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 12);
-    const contactTop = contact.getBoundingClientRect().top;
-    sticky.classList.toggle("is-shown", y > window.innerHeight * 0.8 && contactTop > window.innerHeight);
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -225,36 +220,6 @@
   }
   storyEl.addEventListener("mouseenter", () => { if (autoplay) { clearTimeout(timer); bar.style.animationPlayState = "paused"; } });
   storyEl.addEventListener("mouseleave", () => { if (autoplay) { bar.style.animationPlayState = ""; restartTimer(); } });
-
-  /* ---------- Contact form (client-side only) ---------- */
-  const form = $("#contactForm");
-  const status = $("#formStatus");
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let firstInvalid = null;
-    $$("[required]", form).forEach((field) => {
-      const val = field.value.trim();
-      const bad = !val || (field.type === "email" && !emailRe.test(val));
-      field.classList.toggle("is-invalid", bad);
-      field.setAttribute("aria-invalid", String(bad));
-      if (bad && !firstInvalid) firstInvalid = field;
-    });
-    if (firstInvalid) {
-      status.textContent = "未入力または形式が正しくない項目があります。";
-      status.className = "form__status is-error";
-      firstInvalid.focus();
-      return;
-    }
-    // NOTE: 送信先（API / フォームサービス）は未接続です。接続時はここで fetch() を実行してください。
-    status.textContent = "お問い合わせありがとうございます。担当者よりご連絡いたします。";
-    status.className = "form__status is-ok";
-    form.reset();
-  });
-  $$("input, select, textarea", form).forEach((field) =>
-    field.addEventListener("input", () => { field.classList.remove("is-invalid"); field.removeAttribute("aria-invalid"); })
-  );
 
   /* ---------- Year ---------- */
   const year = $("#year");

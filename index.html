@@ -34,7 +34,6 @@
         <a href="#story">ストーリー</a>
         <a href="#difference">差別化</a>
         <a href="#vision">ビジョン</a>
-        <a href="#contact" class="btn btn--primary btn--sm nav__cta">お問い合わせ</a>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -65,7 +64,6 @@
               デモを体験する
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#contact" class="btn btn--ghost btn--lg">導入について相談する</a>
           </div>
           <ul class="hero__tags reveal" aria-label="特長">
             <li>平易な言葉へ翻訳</li>
@@ -613,54 +611,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ============ Contact ============ -->
-    <section class="section" id="contact">
-      <div class="container contact">
-        <div class="contact__copy reveal">
-          <p class="section__num">Contact</p>
-          <h2 class="section__title">一緒に、<br>「伝わる医療」を<br>つくりませんか。</h2>
-          <p>医療機関・訪問看護ステーション・介護事業者・研究機関の皆さまからの、実証導入やパートナーシップのご相談をお待ちしています。</p>
-          <ul class="contact__points">
-            <li>実証（PoC）へのご参加</li>
-            <li>サービス資料のご請求</li>
-            <li>連携・協業のご相談</li>
-          </ul>
-        </div>
-        <form class="form reveal" id="contactForm" novalidate>
-          <div class="form__row">
-            <label for="f-type">ご相談内容 <em>必須</em></label>
-            <select id="f-type" name="type" required>
-              <option value="">選択してください</option>
-              <option>実証（PoC）への参加</option>
-              <option>資料請求</option>
-              <option>連携・協業の相談</option>
-              <option>その他</option>
-            </select>
-          </div>
-          <div class="form__2col">
-            <div class="form__row">
-              <label for="f-org">ご所属 <em>必須</em></label>
-              <input id="f-org" name="org" type="text" autocomplete="organization" placeholder="〇〇病院" required>
-            </div>
-            <div class="form__row">
-              <label for="f-name">お名前 <em>必須</em></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="山田 花子" required>
-            </div>
-          </div>
-          <div class="form__row">
-            <label for="f-mail">メールアドレス <em>必須</em></label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@example.jp" required>
-          </div>
-          <div class="form__row">
-            <label for="f-msg">メッセージ</label>
-            <textarea id="f-msg" name="message" rows="4" placeholder="ご質問・ご要望など"></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--lg btn--block">送信する</button>
-          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
   </main>
 
   <!-- ============ Footer ============ -->
@@ -685,8 +635,6 @@
       <p class="footer__copy">© <span id="year">2026</span> MediKataru</p>
     </div>
   </footer>
-
-  <a href="#contact" class="sticky-cta" id="stickyCta">お問い合わせ</a>
 
   <script src="script.js"></script>
 </body>
